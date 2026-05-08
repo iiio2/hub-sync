@@ -207,7 +207,118 @@ function App() {
           </div>
         </div>
       </section>
+
+      {/* Services section */}
+      <section className="services">
+        <div className="services-header">
+          <div className="services-head-left">
+            <div className="services-eyebrow">
+              <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                <path d="M10 4 L22 4 L14 14 L22 14 L10 28 L16 18 L8 18 Z" fill="#3b6dff"/>
+              </svg>
+              <span>OUR SERVICE</span>
+            </div>
+            <h2 className="services-title">
+              <strong>Offering versatile</strong>
+              <span>digital services</span>
+            </h2>
+          </div>
+          <p className="services-blurb">
+            HubSync helps accounting firms work faster and
+            smarter with easy-to-use tools that automate
+            tasks and improve client service.
+          </p>
+          <div className="services-arrows" aria-hidden="true">
+            <button className="circle-btn" aria-label="Previous">
+              <svg viewBox="0 0 24 24" width="14" height="14"><path d="M15 6l-6 6 6 6" stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </button>
+            <button className="circle-btn" aria-label="Next">
+              <svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 6l6 6-6 6" stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div className="service-grid">
+          <ServiceCard
+            title="Tax Workflow Automation"
+            body="HubSync helps accounting firms work faster and smarter with easy-to-use tools that automate tasks and improve client service."
+          />
+          <ServiceCard
+            title="Client Collaboration Hub"
+            body="A centralized, secure portal for document sharing, e-signatures, communication, and task tracking—designed to enhance transparency and client experience."
+          />
+          <ServiceCard
+            title="Analytics & Performance"
+            body="Get powerful insights into project status, team performance, and client behavior with customizable dashboards and automated reporting."
+          />
+          <ServiceCard
+            title="Digital Engagement Letters"
+            body="Generate, send, and track engagement letters with just a few clicks—boosting efficiency and ensuring compliance across all client engagements."
+          />
+          <ServiceCard
+            dark
+            title="Seamless Integrations"
+            body="Connect HubSync effortlessly with your existing tools, including Outlook, document management systems, and other tax software."
+          />
+          <ServiceCard
+            title="AI-Powered Tax Organizers"
+            body="Leverage intelligent tax organizers that adapt to each client, helping firms gather and process information faster and more accurately than ever before."
+          />
+        </div>
+
+        <div className="services-marquee" aria-hidden="true">
+          <div className="marquee-track">
+            <span>SOLUTION</span>
+            <span className="dot">·</span>
+            <span>MARKETING</span>
+            <span className="dot">·</span>
+            <span className="outline">TECHNOLOGY</span>
+            <span className="dot">·</span>
+            <span>SOLUTION</span>
+            <span className="dot">·</span>
+            <span>MARKETING</span>
+            <span className="dot">·</span>
+            <span className="outline">TECHNOLOGY</span>
+          </div>
+          <div className="marquee-rings" aria-hidden="true">
+            <span /><span /><span /><span /><span />
+          </div>
+        </div>
+      </section>
     </div>
+  )
+}
+
+function ServiceCard({ title, body, dark = false }: { title: string; body: string; dark?: boolean }) {
+  return (
+    <article className={`service-card ${dark ? 'service-card--dark' : ''}`}>
+      <div className="service-watermark" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="120" height="120">
+          <rect x="14" y="20" width="36" height="46" rx="3" stroke="currentColor" strokeWidth="1.4" fill="none"/>
+          <path d="M22 30h22M22 38h22M22 46h14" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
+          <circle cx="64" cy="40" r="14" stroke="currentColor" strokeWidth="1.4" fill="none"/>
+          <path d="M58 40l4 4 8-8" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M70 60c10 0 18 8 18 18s-8 18-18 18-18-8-18-18" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+          <path d="M84 70l6 6-6 6" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      </div>
+      <div className="service-icon">
+        <svg viewBox="0 0 32 32" width="28" height="28">
+          <rect x="5" y="6" width="14" height="18" rx="1.5" stroke="currentColor" strokeWidth="1.6" fill="none"/>
+          <path d="M8 10h8M8 13h8M8 16h5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+          <circle cx="22" cy="18" r="5" stroke="currentColor" strokeWidth="1.6" fill="none"/>
+          <path d="M22 15v3l2 2" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+        </svg>
+      </div>
+      <h3 className="service-title">{title}</h3>
+      <p className="service-body">{body}</p>
+      <a className="service-link" href="#">
+        LEARN MORE
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      </a>
+    </article>
   )
 }
 

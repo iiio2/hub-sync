@@ -285,6 +285,77 @@ function App() {
           </div>
         </div>
       </section>
+
+      {/* Work Process section */}
+      <section className="process">
+        <div className="process-top">
+          <div className="process-photo">
+            <img
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
+              alt="HubSync team meeting"
+            />
+          </div>
+
+          <div className="process-copy">
+            <div className="process-eyebrow">
+              <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                <path d="M10 4 L22 4 L14 14 L22 14 L10 28 L16 18 L8 18 Z" fill="#3b6dff"/>
+              </svg>
+              <span>Work Process</span>
+            </div>
+            <h2 className="process-title">
+              <strong>Proven Process for a</strong>
+              <span>Growing Your Business</span>
+            </h2>
+            <p className="process-blurb">
+              HubSync's mission is to revolutionize the accounting industry by delivering
+              intelligent, integrated solutions that automate manual processes, enhance
+              client collaboration, and empower firms to operate more efficiently
+            </p>
+
+            <ol className="process-steps">
+              <ProcessStep n="1" title="Discussion" />
+              <ProcessStep n="2" title="Ideas & Concepts" />
+              <ProcessStep n="3" title="Testing & Trying" />
+            </ol>
+          </div>
+        </div>
+
+        <div className="stats">
+          <Stat value="25" label="Years of Experience" />
+          <Stat value="1M" label="Projects Completed" />
+          <Stat value="150" label="Expert Employees" />
+          <Stat value="20" label="Prestigious Award" />
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function ProcessStep({ n, title }: { n: string; title: string }) {
+  return (
+    <li className="step">
+      <span className="step-num">{n}</span>
+      <h4 className="step-title">{title}</h4>
+      <p className="step-body">
+        We meet customers in set place
+        to discuss the details about
+        needs and demands before
+        proposing plan.
+      </p>
+    </li>
+  )
+}
+
+function Stat({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="stat">
+      <div className="stat-frame" aria-hidden="true">
+        <span className="corner tl" /><span className="corner tr" />
+        <span className="corner bl" /><span className="corner br" />
+      </div>
+      <span className="stat-value">{value}</span>
+      <span className="stat-label">{label}</span>
     </div>
   )
 }

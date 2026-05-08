@@ -328,7 +328,60 @@ function App() {
           <Stat value="20" label="Prestigious Award" />
         </div>
       </section>
+
+      {/* Projects section */}
+      <section className="projects">
+        <div className="projects-header">
+          <div>
+            <div className="projects-eyebrow">
+              <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                <path d="M10 4 L22 4 L14 14 L22 14 L10 28 L16 18 L8 18 Z" fill="#3b6dff"/>
+              </svg>
+              <span>OUR SERVICE</span>
+            </div>
+            <h2 className="projects-title">
+              Checkout our<br/>
+              <strong>exclusive projects</strong>
+            </h2>
+          </div>
+
+          <nav className="projects-tabs">
+            <a href="#" className="active">All Works</a>
+            <a href="#">Branding</a>
+            <a href="#">Design</a>
+            <a href="#">Development</a>
+          </nav>
+        </div>
+
+        <div className="projects-grid">
+          <div className="proj-col proj-col--down">
+            <ProjectCard src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=700&q=80" alt="Designer at workstation" />
+            <ProjectCard src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=700&q=80" alt="Creative team in studio" />
+          </div>
+          <div className="proj-col proj-col--up">
+            <ProjectCard src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=700&q=80" alt="Team reviewing code" />
+            <ProjectCard src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" alt="Person at office desk" />
+          </div>
+          <div className="proj-col proj-col--down">
+            <ProjectCard src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=700&q=80" alt="Two professionals working" />
+            <ProjectCard src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="Hands typing on laptop" />
+          </div>
+        </div>
+
+        <div className="projects-progress" aria-hidden="true">
+          <span className="progress-line" />
+          <span className="progress-knob" />
+        </div>
+      </section>
     </div>
+  )
+}
+
+function ProjectCard({ src, alt }: { src: string; alt: string }) {
+  return (
+    <a className="proj-card" href="#">
+      <img src={src} alt={alt} loading="lazy" />
+    </a>
   )
 }
 

@@ -549,7 +549,141 @@ function App() {
           </div>
         </div>
       </section>
+
+      {/* News section */}
+      <section className="news">
+        <div className="news-header">
+          <div>
+            <div className="news-eyebrow">
+              <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                <path d="M10 4 L22 4 L14 14 L22 14 L10 28 L16 18 L8 18 Z" fill="#3b6dff"/>
+              </svg>
+              <span>LATEST NEWS</span>
+            </div>
+            <h2 className="news-title">
+              <strong>Updates</strong>
+              <span>What's New With Us</span>
+            </h2>
+          </div>
+
+          <nav className="news-tabs">
+            <a href="#" className="active">Press</a>
+            <a href="#">Blog</a>
+            <a href="#">Announcements</a>
+          </nav>
+
+          <div className="news-arrows" aria-hidden="true">
+            <button className="circle-btn" aria-label="Previous">
+              <svg viewBox="0 0 24 24" width="14" height="14"><path d="M15 6l-6 6 6 6" stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </button>
+            <button className="circle-btn" aria-label="Next">
+              <svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 6l6 6-6 6" stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div className="news-grid">
+          <NewsCard />
+          <NewsCard />
+          <NewsCard />
+        </div>
+
+        <div className="news-marquee" aria-hidden="true">
+          <div className="news-marquee-track">
+            <span>·8728</span>
+            <span className="dot">·</span>
+            <span>TECHNOLOGY</span>
+            <span className="dot">·</span>
+            <span>ADVERTISE</span>
+            <span className="dot">·</span>
+            <span>·8728</span>
+            <span className="dot">·</span>
+            <span>TECHNOLOGY</span>
+            <span className="dot">·</span>
+            <span>ADVERTISE</span>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA + Footer */}
+      <footer className="footer">
+        <div className="footer-cta">
+          <div className="footer-cta-copy">
+            <h3>Ready to Streamline Your<br/>Workflow?</h3>
+            <p>Click below to get in touch with us.</p>
+            <a className="cta-btn" href="#">Book a Demo</a>
+          </div>
+
+          <div className="footer-col">
+            <h4>Hubsync Link</h4>
+            <ul>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Solutions</a></li>
+              <li><a href="#">Team</a></li>
+              <li><a href="#">Brand</a></li>
+              <li><a href="#">News</a></li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h4>Our Address</h4>
+            <p>213 Marina Street, Los Angeles USA, 665432</p>
+            <h4 style={{ marginTop: 22 }}>Send Email</h4>
+            <p>office@hubsync.com</p>
+          </div>
+        </div>
+
+        <div className="footer-bar">
+          <div className="footer-brand">
+            <svg viewBox="0 0 32 16" aria-hidden="true">
+              <path d="M2 8 Q8 2 16 8 T30 8" stroke="#fff" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+              <path d="M2 12 Q8 6 16 12 T30 12" stroke="#fff" strokeWidth="2.5" fill="none" strokeLinecap="round" opacity="0.6"/>
+            </svg>
+            <span>HubSync</span>
+          </div>
+          <div className="footer-meta">
+            <span>©Copyright 2025</span>
+            <span className="sep">|</span>
+            <span>HubSync Co.</span>
+            <span className="sep">|</span>
+            <span>1-703-940-8728</span>
+          </div>
+          <div className="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <span className="sep">|</span>
+            <a href="#">Terms of Use</a>
+          </div>
+        </div>
+      </footer>
     </div>
+  )
+}
+
+function NewsCard() {
+  return (
+    <article className="news-card">
+      <div className="news-thumb">
+        <div className="magazine">
+          <div className="mag-top">
+            <span className="mag-mast">CIO<em>Review</em></span>
+          </div>
+          <div className="mag-portrait" />
+          <div className="mag-bottom">
+            <span className="mag-title">HUBSYNC</span>
+            <span className="mag-sub">POWERING EFFICIENCY<br/>FOR CPA FIRMS</span>
+          </div>
+          <span className="mag-barcode" aria-hidden="true">
+            <span /><span /><span /><span /><span /><span />
+          </span>
+        </div>
+      </div>
+      <h3 className="news-card-title">Powering Efficiency for CPA Firms</h3>
+      <p className="news-card-body">
+        For most accounting firms, tracking the
+        progress of tax returns, audits or other
+        engagements is a major challenge.
+      </p>
+    </article>
   )
 }
 

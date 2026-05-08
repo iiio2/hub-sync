@@ -404,7 +404,81 @@ function App() {
           </button>
         </figure>
       </section>
+
+      {/* Team section */}
+      <section className="team">
+        <div className="team-header">
+          <div>
+            <div className="team-eyebrow">
+              <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                <path d="M10 4 L22 4 L14 14 L22 14 L10 28 L16 18 L8 18 Z" fill="#fff"/>
+              </svg>
+              <span>OUR TEAM</span>
+            </div>
+            <h2 className="team-title">
+              <strong>An incredible Team</strong>
+              <span>of great minds</span>
+            </h2>
+          </div>
+
+          <p className="team-blurb">
+            HubSync's mission is to revolutionize the accounting
+            industry by delivering intelligent, integrated solutions
+            that automate manual processes, enhance client
+          </p>
+
+          <div className="team-arrows" aria-hidden="true">
+            <button className="circle-btn light" aria-label="Previous">
+              <svg viewBox="0 0 24 24" width="14" height="14"><path d="M15 6l-6 6 6 6" stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </button>
+            <button className="circle-btn light" aria-label="Next">
+              <svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 6l6 6-6 6" stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div className="team-grid">
+          <TeamMember
+            name="John McGowan"
+            role="CEO"
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80"
+          />
+          <TeamMember
+            name="Paul Madarasz"
+            role="COO"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80"
+          />
+          <TeamMember
+            name="Don Terry"
+            role="CRO"
+            src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80"
+          />
+          <TeamMember
+            name="Betsy Weissman"
+            role="CMO-Chief Marketing Officer"
+            src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80"
+          />
+        </div>
+      </section>
     </div>
+  )
+}
+
+function TeamMember({ name, role, src }: { name: string; role: string; src: string }) {
+  return (
+    <article className="member">
+      <div className="member-photo">
+        <img src={src} alt={name} loading="lazy" />
+        <div className="member-socials">
+          <a href="#" aria-label="Facebook"><FacebookIcon /></a>
+          <a href="#" aria-label="Instagram"><InstagramIcon /></a>
+          <a href="#" aria-label="X"><XIcon /></a>
+          <a href="#" aria-label="YouTube"><YouTubeIcon /></a>
+        </div>
+      </div>
+      <h3 className="member-name">{name}</h3>
+      <p className="member-role">{role}</p>
+    </article>
   )
 }
 

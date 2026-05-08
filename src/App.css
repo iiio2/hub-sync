@@ -1095,6 +1095,133 @@
 .testimonial-arrow--prev { left: 24px; }
 .testimonial-arrow--next { right: 24px; }
 
+/* ====== Team section ====== */
+.team {
+  position: relative;
+  z-index: 2;
+  margin: 0 -56px 0 -120px;
+  padding: 80px 120px 80px;
+  background: #1d6bff;
+  overflow: hidden;
+}
+
+.team-header {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr auto;
+  gap: 50px;
+  align-items: start;
+  padding-bottom: 50px;
+}
+
+.team-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.team-title {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: #fff;
+  margin: 0;
+  font-weight: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.team-title strong { font-weight: 800; }
+
+.team-blurb {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 360px;
+  margin-top: 24px;
+}
+
+.team-arrows {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+.circle-btn.light {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+.circle-btn.light:hover { background: rgba(255,255,255,0.12); }
+
+/* ----- Members ----- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.member { text-align: center; }
+.member-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0a0e26;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+}
+.member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%) contrast(1.05);
+  transition: transform 0.5s ease, filter 0.4s ease;
+}
+.member-photo:hover img { transform: scale(1.04); filter: grayscale(60%); }
+
+.member-socials {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.member-photo:hover .member-socials {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.member-socials a {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1d6bff;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.4);
+  transition: background 0.2s;
+}
+.member-socials a:hover { background: #fff; color: #1d6bff; }
+
+.member-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  margin: 22px 0 6px;
+  letter-spacing: -0.2px;
+}
+.member-role {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
 /* ====== Responsive ====== */
 @media (max-width: 1100px) {
   .page { padding: 24px 32px 0 100px; }
@@ -1123,6 +1250,11 @@
 
   .testimonial { margin: 0 -32px 0 -100px; padding: 50px 80px 70px; }
   .testimonial-card { padding: 50px 60px 40px; }
+
+  .team { margin: 0 -32px 0 -100px; padding: 60px 80px; }
+  .team-header { grid-template-columns: 1fr 1fr; gap: 30px; }
+  .team-arrows { grid-column: 1 / -1; justify-content: flex-end; margin-top: 0; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
 }
 
 @media (max-width: 880px) {
@@ -1171,4 +1303,8 @@
   .testimonial-arrow--prev { left: 8px; }
   .testimonial-arrow--next { right: 8px; }
   .quote-mark { font-size: 140px; top: 12px; }
+
+  .team { margin: 0 -20px 0 -80px; padding: 50px 30px 50px 60px; }
+  .team-header { grid-template-columns: 1fr; gap: 20px; padding-bottom: 36px; }
+  .team-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
 }

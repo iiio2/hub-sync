@@ -1222,6 +1222,259 @@
   margin: 0;
 }
 
+/* ====== Awards section ====== */
+.awards {
+  position: relative;
+  z-index: 2;
+  margin: 0 -56px 0 -120px;
+  padding: 80px 120px 90px;
+  background:
+    radial-gradient(60% 60% at 0% 30%, rgba(30, 50, 130, 0.35), transparent 70%),
+    linear-gradient(180deg, #02050e 0%, #050a22 100%);
+  border-top: 3px solid #1d6bff;
+  overflow: hidden;
+}
+
+.awards-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding-bottom: 60px;
+}
+
+.awards-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  color: #fff;
+  margin-bottom: 18px;
+}
+
+.awards-title {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: #fff;
+  margin: 0;
+  font-weight: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.awards-title strong { font-weight: 800; }
+
+.awards-stat {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 200px;
+}
+.map-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.18) 1.4px, transparent 1.6px);
+  background-size: 8px 8px;
+  -webkit-mask-image: radial-gradient(60% 70% at 60% 50%, #000 40%, transparent 75%);
+  mask-image: radial-gradient(60% 70% at 60% 50%, #000 40%, transparent 75%);
+  opacity: 0.55;
+}
+.awards-stat-content {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.big-num {
+  font-family: var(--heading);
+  font-size: clamp(72px, 8vw, 130px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -3px;
+  color: #fff;
+}
+.stat-caption {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  margin-top: 6px;
+  line-height: 1.35;
+}
+.stat-caption em {
+  font-style: normal;
+  color: #4dffa5;
+  font-weight: 800;
+}
+
+/* ----- Awards grid ----- */
+.awards-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 30px;
+  align-items: stretch;
+}
+
+.globee-card {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(20, 30, 70, 0.6), rgba(8, 12, 32, 0.6));
+  padding: 36px 24px 30px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.globee-badge {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: grid;
+  place-items: center;
+}
+.laurel { position: absolute; top: 30px; width: 50px; height: 130px; }
+.laurel--left { left: 0; }
+.laurel--right { right: 0; transform: scaleX(-1); }
+.laurel svg { width: 100%; height: 100%; }
+
+.globee-medal {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  display: grid;
+  place-items: center;
+}
+.globee-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.globee-ring svg { width: 100%; height: 100%; }
+.globee-globe { width: 70px; height: 70px; position: relative; z-index: 2; }
+.globee-globe svg { width: 100%; height: 100%; }
+.globee-year {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--heading);
+  font-size: 22px;
+  font-weight: 800;
+  color: #e9c66a;
+  letter-spacing: 1px;
+  background: #060a1c;
+  padding: 0 8px;
+  z-index: 3;
+}
+
+.globee-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin: 4px 0 0;
+  line-height: 1.4;
+}
+.globee-tags {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+.tag {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: #fff;
+  padding: 4px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+}
+.tag--solid {
+  background: rgba(29, 107, 255, 0.18);
+  border-color: rgba(29, 107, 255, 0.6);
+}
+
+/* ----- Trophies ----- */
+.trophies {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: end;
+}
+
+.trophy {
+  position: relative;
+  height: 320px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+.trophy-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 18px rgba(80, 110, 230, 0.35));
+}
+.trophy-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 60px 16px 40px;
+  gap: 14px;
+}
+.trophy-year {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+.trophy--current .trophy-year {
+  background: rgba(0, 0, 0, 0.45);
+  padding: 4px 14px;
+  border-radius: 3px;
+}
+.trophy-text {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #cfcdd8;
+}
+.trophy-cpa {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  font-size: 11px;
+  color: #fff;
+}
+.trophy-cpa strong {
+  font-size: 18px;
+  font-weight: 900;
+  color: #1d6bff;
+  letter-spacing: -0.5px;
+}
+.trophy-cpa em {
+  font-style: normal;
+  font-size: 9px;
+  line-height: 1.1;
+  text-align: left;
+  color: #fff;
+  font-weight: 600;
+}
+
 /* ====== Responsive ====== */
 @media (max-width: 1100px) {
   .page { padding: 24px 32px 0 100px; }
@@ -1255,6 +1508,10 @@
   .team-header { grid-template-columns: 1fr 1fr; gap: 30px; }
   .team-arrows { grid-column: 1 / -1; justify-content: flex-end; margin-top: 0; }
   .team-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+  .awards { margin: 0 -32px 0 -100px; padding: 60px 80px; }
+  .awards-top { grid-template-columns: 1fr; }
+  .awards-grid { grid-template-columns: 280px 1fr; }
 }
 
 @media (max-width: 880px) {
@@ -1307,4 +1564,9 @@
   .team { margin: 0 -20px 0 -80px; padding: 50px 30px 50px 60px; }
   .team-header { grid-template-columns: 1fr; gap: 20px; padding-bottom: 36px; }
   .team-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .awards { margin: 0 -20px 0 -80px; padding: 50px 30px 60px 60px; }
+  .awards-grid { grid-template-columns: 1fr; gap: 22px; }
+  .trophies { grid-template-columns: 1fr; }
+  .trophy { max-width: 220px; margin: 0 auto; }
 }

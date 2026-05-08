@@ -460,6 +460,124 @@ function App() {
           />
         </div>
       </section>
+
+      {/* Awards section */}
+      <section className="awards">
+        <div className="awards-top">
+          <div>
+            <div className="awards-eyebrow">
+              <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                <path d="M10 4 L22 4 L14 14 L22 14 L10 28 L16 18 L8 18 Z" fill="#3b6dff"/>
+              </svg>
+              <span>AWARDS</span>
+            </div>
+            <h2 className="awards-title">
+              <strong>Award-Winning Innovation:</strong>
+              <span>Recognized by Deloitte.</span>
+            </h2>
+          </div>
+
+          <div className="awards-stat">
+            <div className="map-bg" aria-hidden="true" />
+            <div className="awards-stat-content">
+              <span className="big-num">500</span>
+              <span className="stat-caption">
+                Technology <em>Fast 500</em> 2024<br/>
+                North America
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="awards-grid">
+          <div className="globee-card">
+            <div className="globee-badge" aria-hidden="true">
+              <div className="laurel laurel--left">
+                <svg viewBox="0 0 60 120">
+                  <path d="M55 5 Q20 40 8 110" stroke="#e9c66a" strokeWidth="2" fill="none"/>
+                  <path d="M50 25 Q35 30 30 45" stroke="#e9c66a" strokeWidth="1.5" fill="none"/>
+                  <path d="M42 45 Q28 48 22 62" stroke="#e9c66a" strokeWidth="1.5" fill="none"/>
+                  <path d="M34 65 Q22 68 16 82" stroke="#e9c66a" strokeWidth="1.5" fill="none"/>
+                  <path d="M26 88 Q14 90 10 102" stroke="#e9c66a" strokeWidth="1.5" fill="none"/>
+                </svg>
+              </div>
+              <div className="laurel laurel--right">
+                <svg viewBox="0 0 60 120">
+                  <path d="M5 5 Q40 40 52 110" stroke="#e9c66a" strokeWidth="2" fill="none"/>
+                  <path d="M10 25 Q25 30 30 45" stroke="#e9c66a" strokeWidth="1.5" fill="none"/>
+                  <path d="M18 45 Q32 48 38 62" stroke="#e9c66a" strokeWidth="1.5" fill="none"/>
+                  <path d="M26 65 Q38 68 44 82" stroke="#e9c66a" strokeWidth="1.5" fill="none"/>
+                  <path d="M34 88 Q46 90 50 102" stroke="#e9c66a" strokeWidth="1.5" fill="none"/>
+                </svg>
+              </div>
+              <div className="globee-medal">
+                <div className="globee-ring">
+                  <svg viewBox="0 0 100 100">
+                    <defs>
+                      <path id="globeArc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+                    </defs>
+                    <text fontSize="9" fontWeight="700" letterSpacing="1.5" fill="#e9c66a">
+                      <textPath href="#globeArc" startOffset="2">
+                        ★ GLOBEE® AWARDS ★ GLOBEE® AWARDS ★
+                      </textPath>
+                    </text>
+                  </svg>
+                </div>
+                <div className="globee-globe">
+                  <svg viewBox="0 0 60 60">
+                    <circle cx="30" cy="30" r="22" fill="#1a4d8a"/>
+                    <circle cx="30" cy="30" r="22" fill="none" stroke="#e9c66a" strokeWidth="1"/>
+                    <path d="M8 30 H52 M30 8 V52 M14 16 Q30 22 46 16 M14 44 Q30 38 46 44" stroke="#e9c66a" strokeWidth="0.8" fill="none" opacity="0.7"/>
+                    <path d="M22 14 Q18 30 22 46 M38 14 Q42 30 38 46" stroke="#e9c66a" strokeWidth="0.8" fill="none" opacity="0.7"/>
+                  </svg>
+                </div>
+                <span className="globee-year">2023</span>
+              </div>
+            </div>
+
+            <h3 className="globee-title">Winner Globee Awards<br/>Gold Winner</h3>
+            <div className="globee-tags">
+              <span className="tag">Nominated</span>
+              <span className="tag tag--solid">Winner</span>
+            </div>
+          </div>
+
+          <div className="trophies">
+            <Trophy year="2022" />
+            <Trophy year="2023" />
+            <Trophy year="2024" current />
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function Trophy({ year, current = false }: { year: string; current?: boolean }) {
+  return (
+    <div className={`trophy ${current ? 'trophy--current' : ''}`}>
+      <svg viewBox="0 0 200 280" className="trophy-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id={`tg-${year}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="rgba(120, 150, 255, 0.5)"/>
+            <stop offset="100%" stopColor="rgba(40, 60, 160, 0.15)"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 20 L150 20 L175 250 L25 250 Z"
+              fill={`url(#tg-${year})`}
+              stroke="#6c8eff" strokeWidth="1.5"/>
+        <path d="M50 20 L150 20 L175 250 L25 250 Z"
+              fill="none"
+              stroke="rgba(255,255,255,0.15)" strokeWidth="0.5"/>
+      </svg>
+      <div className="trophy-content">
+        <span className="trophy-year">{year}</span>
+        <span className="trophy-text">Technology<br/>Innovation<br/>Award</span>
+        <span className="trophy-cpa">
+          <strong>CPA</strong>
+          <em>Practice<br/>Advisor</em>
+        </span>
+      </div>
     </div>
   )
 }

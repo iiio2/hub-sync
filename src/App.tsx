@@ -373,6 +373,37 @@ function App() {
           <span className="progress-knob" />
         </div>
       </section>
+
+      {/* Testimonial section */}
+      <section className="testimonial">
+        <figure className="testimonial-card">
+          <div className="quote-mark" aria-hidden="true">"</div>
+
+          <div className="testimonial-eyebrow">
+            <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+              <path d="M10 4 L22 4 L14 14 L22 14 L10 28 L16 18 L8 18 Z" fill="#3b6dff"/>
+            </svg>
+            <span>CLIENT TESTIMONIAL</span>
+          </div>
+
+          <blockquote className="testimonial-quote">
+            "HubSync has completely transformed the way we manage our tax workflows.
+            What used to take weeks is now handled in days—with fewer errors and much
+            better client communication. It's an essential tool for any modern accounting firm."
+          </blockquote>
+
+          <figcaption className="testimonial-author">
+            — Sarah Mitchell, Managing Partner, Mitchell &amp; Co. CPAs
+          </figcaption>
+
+          <button className="testimonial-arrow testimonial-arrow--prev" aria-label="Previous">
+            <svg viewBox="0 0 24 24" width="14" height="14"><path d="M15 6l-6 6 6 6" stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </button>
+          <button className="testimonial-arrow testimonial-arrow--next" aria-label="Next">
+            <svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 6l6 6-6 6" stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </button>
+        </figure>
+      </section>
     </div>
   )
 }

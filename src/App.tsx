@@ -1,121 +1,341 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="page">
+      {/* Ambient glow */}
+      <div className="glow glow-1" aria-hidden="true" />
+      <div className="glow glow-2" aria-hidden="true" />
+
+      {/* Left rail */}
+      <aside className="rail">
+        <a className="brand" href="#">
+          <div className="brand-mark">
+            <span className="brand-text">HubSync</span>
+            <svg viewBox="0 0 32 16" className="brand-icon" aria-hidden="true">
+              <path d="M2 8 Q8 2 16 8 T30 8" stroke="#6c5cff" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+              <path d="M2 12 Q8 6 16 12 T30 12" stroke="#6c5cff" strokeWidth="2.5" fill="none" strokeLinecap="round" opacity="0.6"/>
+            </svg>
+          </div>
+        </a>
+
+        <div className="rail-divider" />
+
+        <a className="rail-email" href="mailto:hubsyncservice@gmail.com">
+          <span className="rail-dot" />
+          hubsyncservice@gmail.com
+        </a>
+
+        <div className="rail-spacer" />
+
+        <ul className="socials">
+          <li><a href="#" aria-label="Facebook"><FacebookIcon /></a></li>
+          <li><a href="#" aria-label="Instagram"><InstagramIcon /></a></li>
+          <li><a href="#" aria-label="X"><XIcon /></a></li>
+          <li><a href="#" aria-label="Pinterest"><PinterestIcon /></a></li>
+          <li><a href="#" aria-label="YouTube"><YouTubeIcon /></a></li>
+        </ul>
+      </aside>
+
+      {/* Top nav */}
+      <header className="nav">
+        <nav className="nav-links">
+          <a href="#" className="active">Home</a>
+          <a href="#" className="has-caret">
+            Solutions
+            <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
+              <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </a>
+          <a href="#">Case study</a>
+          <a href="#">Careers</a>
+          <a href="#">Team</a>
+          <a href="#">News</a>
+          <a href="#">Learn</a>
+        </nav>
+
+        <div className="nav-actions">
+          <button className="search">
+            <SearchIcon />
+            <span>Search</span>
+          </button>
+          <button className="star" aria-label="Featured">
+            <StarIcon />
+          </button>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
+      </header>
+
+      {/* Hero */}
+      <main className="hero">
+        <div className="hero-copy">
+          <div className="eyebrow">
+            <span className="eyebrow-line" />
+            Hi, WE ARE HUBSYNC TECHNOLOGY COMPANY
+            <SparkleIcon className="eyebrow-spark" />
+          </div>
+
+          <h1 className="title">
+            <span className="title-bold">CREATE</span>
+            <span className="title-light">CONNECT &amp;</span>
+            <span className="title-bold">TRANSFORM</span>
+          </h1>
+
+          <div className="hero-bottom">
+            <div className="arrow-mark" aria-hidden="true">
+              <svg viewBox="0 0 80 80">
+                <path d="M10 70 L70 10 M30 10 L70 10 L70 50" stroke="#9b95ad" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <p className="lead">
+              Digital interactions reimagined—building<br />
+              intuitive experiences that resonate and<br />
+              drive results.
+            </p>
+          </div>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+
+        {/* 3D shape */}
+        <div className="hero-art" aria-hidden="true">
+          <div className="rings">
+            <span /><span /><span /><span />
+          </div>
+          <ZigzagShape />
+          <SparkleIcon className="art-spark spark-1" />
+          <SparkleIcon className="art-spark spark-2" />
+        </div>
+      </main>
+
+      {/* Logo strip */}
+      <section className="logos">
+        <div className="logos-track">
+          <span className="logo-item">▶ Keiter</span>
+          <span className="logo-item logo-pill">&amp; Many More...</span>
+          <span className="logo-item">Frazier &amp;Deeter</span>
+          <span className="logo-item">GRASSI</span>
+          <span className="logo-item logo-big">withum+</span>
+          <span className="logo-item">rlb · Chartered Professional Accountants</span>
+          <span className="logo-item">ksm · CPAs &amp; Advisors</span>
+        </div>
       </section>
 
-      <div className="ticks"></div>
+      {/* About section */}
+      <section className="about">
+        <div className="about-inner">
+          <div className="about-media">
+            <div className="about-photo">
+              <img
+                src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=900&q=80"
+                alt="HubSync team collaborating"
+              />
+            </div>
+            <div className="about-badge" aria-hidden="true">
+              <svg viewBox="0 0 200 200" className="about-badge-svg">
+                <defs>
+                  <path id="badgeArc" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
+                </defs>
+                <text fontSize="14" fontWeight="700" letterSpacing="3" fill="#0a0612">
+                  <textPath href="#badgeArc" startOffset="0">
+                    HUBSYNC AGENCY · TECHONOLOGY · TECHONOLOGY · AGENCY ·
+                  </textPath>
+                </text>
+              </svg>
+              <div className="about-badge-mark">
+                <svg viewBox="0 0 32 32" width="34" height="34">
+                  <path d="M10 4 L22 4 L14 14 L22 14 L10 28 L16 18 L8 18 Z" fill="#3b6dff"/>
+                </svg>
+              </div>
+            </div>
+          </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+          <div className="about-copy">
+            <div className="about-eyebrow">
+              <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                <path d="M10 4 L22 4 L14 14 L22 14 L10 28 L16 18 L8 18 Z" fill="#3b6dff"/>
+              </svg>
+              <span>About</span>
+            </div>
+
+            <h2 className="about-title">
+              <strong>We're a digital-first agency</strong>
+              <span> focused on crafting seamless, human-centered web interactions.</span>
+            </h2>
+
+            <div className="about-grid">
+              <div className="about-cta">
+                <p><strong>Explore</strong> portfolio<br/>to learn more</p>
+              </div>
+              <p className="about-desc">
+                HubSync's mission is to revolutionize the accounting
+                industry by delivering intelligent, integrated solutions
+                that automate manual processes, enhance client
+                collaboration, and empower firms to operate more
+                efficiently and profitably.
+              </p>
+            </div>
+          </div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
+
+        <div className="about-divider" />
+
+        <div className="about-bottom">
+          <ul className="services-list">
+            <li><a href="#">Automation &amp; Workflow Optimization</a></li>
+            <li><a href="#">Client Experience Solutions</a></li>
+            <li><a href="#">Smart Data &amp; Analytics</a></li>
           </ul>
+
+          <div className="mission-block">
+            <h3>Our Mission</h3>
+            <p>
+              To craft human-centered, innovative
+              digital experiences that connect brands
+              with their audiences through purposeful
+              design, intuitive technology, and
+              seamless interaction.
+            </p>
+          </div>
+
+          <div className="mission-block">
+            <h3>Our Objective</h3>
+            <p>
+              To become a leading force in shaping the
+              future of digital interaction—empowering
+              businesses and inspiring the next
+              generation of creatives through
+              meaningful, user-first design.
+            </p>
+          </div>
         </div>
       </section>
+    </div>
+  )
+}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+/* ---------- Icons ---------- */
+
+function SearchIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8"/>
+      <path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+    </svg>
+  )
+}
+
+function StarIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2 14.6 8.6 22 9.3l-5.6 4.9L18 22l-6-3.6L6 22l1.6-7.8L2 9.3l7.4-.7L12 2z"/>
+    </svg>
+  )
+}
+
+function SparkleIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2 L13.5 10.5 L22 12 L13.5 13.5 L12 22 L10.5 13.5 L2 12 L10.5 10.5 Z" fill="#ffffff"/>
+    </svg>
+  )
+}
+
+function FacebookIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13 22v-8h2.7l.4-3.1H13V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V11H7v3.1h2.9V22H13z"/>
+    </svg>
+  )
+}
+
+function InstagramIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+    </svg>
+  )
+}
+
+function XIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18.244 2H21.5l-7.4 8.46L23 22h-6.84l-5.36-7.01L4.7 22H1.44l7.92-9.05L1 2h7.01l4.84 6.39L18.244 2zm-1.2 18h1.84L7.04 4H5.1l11.944 16z"/>
+    </svg>
+  )
+}
+
+function PinterestIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2C6.5 2 2 6.5 2 12c0 4.2 2.6 7.8 6.3 9.2-.1-.8-.2-2 0-2.9.2-.8 1.3-5.1 1.3-5.1s-.3-.7-.3-1.7c0-1.6.9-2.7 2-2.7 1 0 1.4.7 1.4 1.6 0 1-.6 2.4-1 3.7-.3 1.1.6 2.1 1.7 2.1 2.1 0 3.7-2.2 3.7-5.4 0-2.8-2-4.8-4.9-4.8-3.3 0-5.3 2.5-5.3 5.1 0 1 .4 2.1.9 2.7.1.1.1.2.1.3l-.3 1.3c-.1.2-.2.3-.4.2-1.6-.7-2.5-3-2.5-4.8 0-3.9 2.8-7.5 8.2-7.5 4.3 0 7.6 3.1 7.6 7.2 0 4.3-2.7 7.7-6.5 7.7-1.3 0-2.5-.7-2.9-1.4l-.8 3c-.3 1.1-1 2.4-1.5 3.3 1.1.3 2.3.5 3.5.5 5.5 0 10-4.5 10-10S17.5 2 12 2z"/>
+    </svg>
+  )
+}
+
+function YouTubeIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.8-.9-2.3-1C16.5 3.6 12 3.6 12 3.6s-4.5 0-7.8.3c-.5.1-1.4.1-2.3 1C1.2 5.6 1 7.2 1 7.2S.8 9 .8 10.9v1.7c0 1.9.2 3.7.2 3.7s.2 1.6.9 2.3c.9.9 2.1.9 2.6 1 1.9.2 8 .3 8 .3s4.5 0 7.8-.3c.5-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.7v-1.7c0-1.9-.2-3.7-.2-3.7zM9.8 14.6V8.4l5.8 3.1-5.8 3.1z"/>
+    </svg>
+  )
+}
+
+function ZigzagShape() {
+  return (
+    <svg className="zigzag" viewBox="0 0 420 520" aria-hidden="true">
+      <defs>
+        <linearGradient id="capsuleA" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#dad6ff"/>
+          <stop offset="35%" stopColor="#7a6dff"/>
+          <stop offset="70%" stopColor="#1a0e4a"/>
+          <stop offset="100%" stopColor="#000"/>
+        </linearGradient>
+        <linearGradient id="capsuleB" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#e9e6ff"/>
+          <stop offset="40%" stopColor="#8b7dff"/>
+          <stop offset="100%" stopColor="#0c0626"/>
+        </linearGradient>
+        <linearGradient id="capsuleC" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stopColor="#0c0626"/>
+          <stop offset="50%" stopColor="#7a6dff"/>
+          <stop offset="100%" stopColor="#f4f2ff"/>
+        </linearGradient>
+        <radialGradient id="cap-end" cx="0.5" cy="0.4" r="0.6">
+          <stop offset="0%" stopColor="#1a0e4a"/>
+          <stop offset="100%" stopColor="#000"/>
+        </radialGradient>
+        <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="6" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      {/* Top capsule (tilted) */}
+      <g transform="translate(210 130) rotate(-45)" filter="url(#soft-glow)">
+        <rect x="-150" y="-38" width="300" height="76" rx="38" fill="url(#capsuleA)"/>
+        <rect x="-150" y="-38" width="300" height="76" rx="38" fill="none" stroke="rgba(255,255,255,0.15)"/>
+        <ellipse cx="-130" cy="0" rx="14" ry="28" fill="url(#cap-end)"/>
+        <path d="M -140 -22 Q -100 -34 -10 -30" stroke="rgba(255,255,255,0.55)" strokeWidth="4" fill="none" strokeLinecap="round"/>
+        <path d="M 20 -28 Q 80 -28 130 -22" stroke="rgba(255,255,255,0.35)" strokeWidth="3" fill="none" strokeLinecap="round"/>
+      </g>
+
+      {/* Middle capsule */}
+      <g transform="translate(210 260) rotate(45)" filter="url(#soft-glow)">
+        <rect x="-150" y="-38" width="300" height="76" rx="38" fill="url(#capsuleB)"/>
+        <rect x="-150" y="-38" width="300" height="76" rx="38" fill="none" stroke="rgba(255,255,255,0.15)"/>
+        <ellipse cx="130" cy="0" rx="14" ry="28" fill="url(#cap-end)"/>
+        <path d="M -130 -22 Q -60 -34 60 -30" stroke="rgba(255,255,255,0.55)" strokeWidth="4" fill="none" strokeLinecap="round"/>
+        <path d="M 80 -26 Q 110 -22 130 -16" stroke="rgba(255,255,255,0.35)" strokeWidth="3" fill="none" strokeLinecap="round"/>
+      </g>
+
+      {/* Bottom capsule */}
+      <g transform="translate(210 390) rotate(-45)" filter="url(#soft-glow)">
+        <rect x="-150" y="-38" width="300" height="76" rx="38" fill="url(#capsuleC)"/>
+        <rect x="-150" y="-38" width="300" height="76" rx="38" fill="none" stroke="rgba(255,255,255,0.15)"/>
+        <ellipse cx="130" cy="0" rx="14" ry="28" fill="url(#cap-end)"/>
+        <path d="M -130 -22 Q -40 -36 80 -30" stroke="rgba(255,255,255,0.55)" strokeWidth="4" fill="none" strokeLinecap="round"/>
+      </g>
+    </svg>
   )
 }
 
